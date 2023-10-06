@@ -1,0 +1,56 @@
+{% include 'admin_header.html' %}
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container" data-aos="fade-in">
+      <h1>Welcome to eStartup</h1>
+      <h2>Elegant Bootstrap Template for Startups, Apps &amp; more...</h2>
+      <img src="/static/assets/img/hero-img.png" alt="Hero Imgs" data-aos="zoom-out" data-aos-delay="100">
+      <!-- <a href="#get-started" class="btn-get-started scrollto">Get Started</a>
+      <div class="btns">
+        <a href="#"><i class="fa fa-apple fa-3x"></i> App Store</a>
+        <a href="#"><i class="fa fa-play fa-3x"></i> Google Play</a>
+        <a href="#"><i class="fa fa-windows fa-3x"></i> windows</a>
+      </div> -->
+    </div>
+</section><!-- End Hero Section -->
+    <div>
+<center>
+    <table class="table table-stripped">
+        <tr>
+            <th>Sl No</th>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Qualification</th>
+            <th>Designation</th>
+            <th>Skills</th>
+            <th>Profie Image</th>
+        </tr>
+        {%for row in data['view']%}
+        <tr>
+            <td>{{loop.index}}</td>
+            <td>{{row['first_name']}}  {{row['last_name']}}</td>
+            <td>
+                {{row['phone']}}
+            </td>
+            <td>{{row['email']}}</td>
+            <td>{{row['qualification']}}</td>
+            <td>{{row['designation']}}</td>
+            <td>{{row['skills']}}</td>
+            <td><img src="/{{row['profile_image']}}" alt="" srcset="" height="100" width="100"></td>
+        </tr>
+        {%endfor%}
+    </table>
+</center>
+</div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+<br>
+{% include 'footer.html' %}

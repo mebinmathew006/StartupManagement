@@ -1,0 +1,48 @@
+{% include 'organization_header.html' %}
+<!-- ======= Hero Section ======= -->
+<section id="hero">
+    <div class="hero-container" data-aos="fade-in">
+      <h1>Welcome to eStartup</h1>
+      <h2>Elegant Bootstrap Template for Startups, Apps &amp; more...</h2>
+      <img src="/static/assets/img/hero-img.png" alt="Hero Imgs" data-aos="zoom-out" data-aos-delay="100">
+      <!-- <a href="#get-started" class="btn-get-started scrollto">Get Started</a>
+      <div class="btns">
+        <a href="#"><i class="fa fa-apple fa-3x"></i> App Store</a>
+        <a href="#"><i class="fa fa-play fa-3x"></i> Google Play</a>
+        <a href="#"><i class="fa fa-windows fa-3x"></i> windows</a>
+      </div> -->
+    
+</div>
+</section><!-- End Hero Section -->
+<center>
+    <table class="table table-stripped">
+    <tr>
+        <th>Sl No</th>
+        <th>Name</th>
+        <th>Image/Video</th>
+        <th>Title</th>
+        <th>Content</th>
+    </tr>
+    {%for row in data['view']%}
+    <tr>
+        <td>{{loop.index}}</td>
+        <td>{{row['first_name']}} {{row['last_name']}}</td>
+        
+        {% if row['type']=='Photo'%}
+        <td><a href="/{{row['img_video']}}"><img src="/{{row['img_video']}}" alt="" width="320" height="240"></a></td>
+        {% else %}
+        <td><video width="320" height="240" controls>
+        <source src="/{{row['img_video']}}" type="video/mp4">
+        Your browser does not support the video tag.
+        </video></td>
+        {% endif %}
+
+        <td>{{row['title']}}</td>
+        <td>{{row['content']}}</td>
+
+    </tr>
+    {%endfor%}
+</table>
+</center>
+
+{% include 'footer.html' %}
